@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Solar System &amp; Space Explorer Match</title>
-<style>html,body{margin:0;padding:0;height:100%;background:#060b16;overflow:hidden}
+<style>
 .sx-root{position:relative;width:100%;height:100vh;height:100dvh;min-height:520px;margin:0;padding:0;overflow:hidden;display:flex;flex-direction:column;box-sizing:border-box;color:#eaf1ff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(ellipse at 15% 10%,#14234a 0,transparent 50%),radial-gradient(ellipse at 90% 95%,#2a1445 0,transparent 45%),#060b16}
 .sx-root *{box-sizing:border-box}
 .sx-root::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.7;background:radial-gradient(1px 1px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 33% 68%,#cde,transparent),radial-gradient(1.5px 1.5px at 58% 14%,#fff,transparent),radial-gradient(1px 1px at 77% 46%,#fff,transparent),radial-gradient(1.5px 1.5px at 90% 80%,#cde,transparent),radial-gradient(1px 1px at 45% 90%,#fff,transparent)}
@@ -64,7 +64,16 @@
 .sx-fct{text-align:left;font-size:16px;line-height:1.55;padding:8px 12px;margin:8px 0;border-left:3px solid #ffb938;background:#ffffff0d;border-radius:0 10px 10px 0;color:#eef3ff}
 .sx-pb{font-family:var(--disp);text-transform:uppercase;letter-spacing:.14em;font-size:14px}
 @media(max-width:620px){.sx-top{padding:6px 8px;gap:6px 8px}.sx-title{font-size:12px;letter-spacing:.1em}.sx-lab{display:none}.sx-stat{min-width:0;padding:4px 8px;font-size:13px}.sx-pill{font-size:8px;letter-spacing:.1em;padding:2px 6px}.sx-card{gap:3px;padding:4px}.sx-tx{font-size:clamp(11px,3.2vw,15px)}.sx-nm{font-size:clamp(10px,3vw,15px);letter-spacing:.06em}.sx-m h2{font-size:21px}.sx-fct{font-size:15px}}
-</style></head><body><div class="sx-root"></div><script>
+
+/* v1.2 home nav & footer */
+.sx-home{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:10px;border:1px solid #3c63b8;background:linear-gradient(135deg,#182c61,#101d42);color:#eef4ff;font-family:var(--disp);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .15s,border-color .15s,background .15s}
+.sx-home:hover{border-color:#4cc9ff;background:linear-gradient(135deg,#213c82,#152657);transform:translateY(-1px)}
+.sx-foot{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px;background:rgba(10,18,40,.88);border-top:1px solid #1e2d57;flex-shrink:0}
+.sx-foot-note{font-size:12px;color:#8fa6d9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:620px){.sx-home{padding:5px 8px;font-size:10px;letter-spacing:.08em}.sx-foot{padding:5px 8px}.sx-foot-note{font-size:11px}}
+</style></head><body>
+<div class="sx-root" aria-label="Solar System Match game"></div>
+<script>
 (function(){
 "use strict";
 var P=[
@@ -83,7 +92,7 @@ function orb(p,cls){return '<div class="sx-orb'+(p.id==='saturn'?' ring':'')+(cl
 
 function init(root){
 root.setAttribute('data-sx','1');
-root.innerHTML='<div class="sx-top"><div class="sx-title">🪐 Solar System <em>Match</em></div><div class="sx-lvbar"><span class="sx-lvt"></span><span class="sx-segs"></span></div><div class="sx-stat sx-lives" title="3 wrong matches in a row fails the mission"><span class="sx-lab">Strikes</span><span class="sx-sh"></span></div><div class="sx-stat sx-tm">⏱ <b></b></div><div class="sx-stat">⭐ <b class="sx-sc">0</b></div><div class="sx-btns"><button class="sx-b sx-snd" title="Sound on/off" aria-label="Sound">🔊</button><button class="sx-b sx-rs" title="Restart level" aria-label="Restart level">↻</button><button class="sx-b sx-fs" title="Fullscreen" aria-label="Fullscreen">⛶</button></div></div><div class="sx-prog"><i></i></div><div class="sx-hint"></div><div class="sx-board"></div><div class="sx-ov"></div>';
+root.innerHTML='<div class="sx-top"><div class="sx-title">🪐 Solar System <em>Match</em></div><div class="sx-lvbar"><span class="sx-lvt"></span><span class="sx-segs"></span></div><div class="sx-stat sx-lives" title="3 wrong matches in a row fails the mission"><span class="sx-lab">Strikes</span><span class="sx-sh"></span></div><div class="sx-stat sx-tm">⏱ <b></b></div><div class="sx-stat">⭐ <b class="sx-sc">0</b></div><div class="sx-btns"><a class="sx-home sx-hm-top" href="http://ghurnee.com/" title="Go to ghurnee.com Home Page">🏠 Home</a><button class="sx-b sx-snd" title="Sound on/off" aria-label="Sound">🔊</button><button class="sx-b sx-rs" title="Restart level" aria-label="Restart level">↻</button><button class="sx-b sx-fs" title="Fullscreen" aria-label="Fullscreen">⛶</button></div></div><div class="sx-prog"><i></i></div><div class="sx-hint"></div><div class="sx-board"></div><div class="sx-foot"><span class="sx-foot-note">Solar System &amp; Space Explorer</span><a class="sx-home sx-hm-bot" href="http://ghurnee.com/" title="Go to ghurnee.com Home Page">🏠 ghurnee.com Home</a></div><div class="sx-ov"></div>';
 var q=function(s){return root.querySelector(s)},board=q('.sx-board'),ov=q('.sx-ov');
 var S={lv:0,score:0,base:0,time:0,sel:null,lock:false,paused:true,running:false,matched:0,pairs:0,mis:0,muted:false,iv:null,to:[]},cards=[],AC=null,amb=null,lastText='';
 
@@ -118,7 +127,8 @@ if(!S.sel){S.sel=c;c.el.classList.add('sel');return}
 var a=S.sel;a.el.classList.remove('sel');S.sel=null;
 if(a.p===c.p&&a.kind!==c.kind){a.done=c.done=true;a.el.classList.add('done');c.el.classList.add('done');S.matched++;S.mis=0;S.score+=100;sfx.ok();hud();S.paused=true;later(function(){fact(c.p)},450)}
 else{S.lock=true;S.mis++;S.score=Math.max(0,S.score-10);sfx.bad();a.el.classList.add('bad');c.el.classList.add('bad');hud();if(S.mis>=3)return fail();later(function(){a.el.classList.remove('bad');c.el.classList.remove('bad');S.lock=false},600)}}
-function fact(p){lastText=p.n+'. '+p.f.join(' ');modal('<div class="sx-pill sx-k-p">Mission data · '+p.o+'</div>'+orb(p)+'<h2>'+p.n+'</h2><div class="sx-chips"><span>☀ '+p.d+'</span><span>🌙 '+p.m+'</span></div><p class="sx-fct">'+p.f[0]+'</p><p class="sx-fct">'+p.f[1]+'</p>',[['🔊 Replay voice',function(){say(lastText)},1],['Continue',function(){closeM();if(S.matched===S.pairs)levelDone()}]]);say(lastText)}
+function resumeAfterFact(){closeM();if(S.matched===S.pairs)levelDone()}
+function fact(p){lastText=p.n+'. '+p.f.join(' ');modal('<div class="sx-pill sx-k-p">Mission data · '+p.o+'</div>'+orb(p)+'<h2>'+p.n+'</h2><div class="sx-chips"><span>☀ '+p.d+'</span><span>🌙 '+p.m+'</span></div><p class="sx-fct">'+p.f[0]+'</p><p class="sx-fct">'+p.f[1]+'</p>',[['🔊 Replay voice',function(){say(lastText)},1],['⏭ Skip',function(){stopSay();resumeAfterFact()},1],['Continue',function(){resumeAfterFact()}]]);say(lastText)}
 function levelDone(){S.running=false;var bonus=S.time*2,stars=S.time>S.time*0+L[S.lv].t*.5?3:S.time>L[S.lv].t*.2?2:1;S.score+=bonus;S.base=S.score;hud();sfx.win();var b=best(S.score),last=S.lv===L.length-1;
 modal('<h2>'+(last?'🏆 Mission Complete!':'Level '+(S.lv+1)+' Complete!')+'</h2><p>'+'⭐'.repeat(stars)+'</p><p>Time bonus: +'+bonus+'<br>Score: <b>'+S.score+'</b> · Best: '+b+'</p>'+(last?'<p>You are a true Space Explorer!</p>':''),last?[['Play again',function(){S.base=0;startLevel(0)}]]:[['Next level ▶',function(){startLevel(S.lv+1)}]])}
 function fail(){S.running=false;S.lock=true;clearInterval(S.iv);S.iv=null;stopSay();best(S.score);later(function(){sfx.lose();modal('<div class="sx-pill bad">Mission failed</div><h2>3 strikes!</h2><p>Three wrong matches in a row. Study the clues and try again.</p>',[['Try again',function(){startLevel(S.lv)}]])},450)}
@@ -126,6 +136,10 @@ function timeUp(){S.running=false;clearInterval(S.iv);stopSay();sfx.lose();best(
 function restart(){startLevel(S.lv)}
 
 /* ---------- controls ---------- */
+function goHome(e){if(e)e.preventDefault();clearAll();stopSay();ambOff();try{window.location.assign('http://ghurnee.com/')}catch(err){window.location.href='http://ghurnee.com/'}}
+q('.sx-hm-top').onclick=goHome;
+q('.sx-hm-bot').onclick=goHome;
+
 q('.sx-snd').onclick=function(){S.muted=!S.muted;this.textContent=S.muted?'🔇':'🔊';if(S.muted){ambOff();stopSay()}else ambOn()};
 q('.sx-rs').onclick=restart;
 function fake(){root.classList.add('sx-fake')}
